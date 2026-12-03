@@ -1,0 +1,106 @@
+/* BODEGA IMPERIAL | Carrusel del banner principal */
+.hero-carrusel {
+    position: absolute;
+    inset: 0;
+    z-index: -2;
+    overflow: hidden;
+}
+
+.hero-diapositiva {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition: opacity .6s ease, visibility 0s .6s;
+}
+
+.hero-diapositiva.activa {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transition-delay: 0s;
+}
+
+.hero-diapositiva .hero-fondo {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 55%;
+}
+
+.carrusel-flecha {
+    position: absolute;
+    top: 50%;
+    z-index: 2;
+    display: grid;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    border: 1px solid rgba(212, 175, 104, .65);
+    border-radius: 50%;
+    background: rgba(8, 8, 8, .58);
+    color: var(--color-dorado);
+    cursor: pointer;
+    transform: translateY(-50%);
+    transition: background .25s ease, color .25s ease, border-color .25s ease;
+}
+
+.carrusel-flecha:hover {
+    background: var(--color-dorado);
+    color: #17130c;
+    border-color: var(--color-dorado);
+}
+
+.carrusel-anterior { left: 18px; }
+.carrusel-siguiente { right: 18px; }
+
+.carrusel-indicadores {
+    position: absolute;
+    z-index: 2;
+    left: 50%;
+    bottom: 25px;
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    padding: 7px 11px;
+    border: 1px solid rgba(212, 175, 104, .28);
+    border-radius: 20px;
+    background: rgba(8, 8, 8, .62);
+    transform: translateX(-50%);
+}
+
+.carrusel-punto {
+    width: 10px;
+    height: 10px;
+    padding: 0;
+    border: 1px solid var(--color-dorado);
+    border-radius: 50%;
+    background: transparent;
+    cursor: pointer;
+    transition: background .25s ease, transform .25s ease;
+}
+
+.carrusel-punto.activo {
+    background: var(--color-dorado);
+    transform: scale(1.15);
+}
+
+@media (max-width: 768px) {
+    .carrusel-flecha {
+        width: 34px;
+        height: 34px;
+    }
+
+    .carrusel-anterior { left: 10px; }
+    .carrusel-siguiente { right: 10px; }
+    .carrusel-indicadores { bottom: 18px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .hero-diapositiva,
+    .carrusel-flecha,
+    .carrusel-punto {
+        transition: none;
+    }
+}
